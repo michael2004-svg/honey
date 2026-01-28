@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Lora:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-body bg-earth-50 text-earth-900;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* Custom honeycomb pattern background */
+  .honeycomb-bg {
+    background-image: 
+      linear-gradient(30deg, transparent 48%, rgba(238, 148, 25, 0.03) 48%, rgba(238, 148, 25, 0.03) 52%, transparent 52%),
+      linear-gradient(150deg, transparent 48%, rgba(238, 148, 25, 0.03) 48%, rgba(238, 148, 25, 0.03) 52%, transparent 52%),
+      linear-gradient(90deg, transparent 48%, rgba(238, 148, 25, 0.03) 48%, rgba(238, 148, 25, 0.03) 52%, transparent 52%);
+    background-size: 60px 104px, 60px 104px, 60px 52px;
+    background-position: 0 0, 30px 52px, 0 0;
+  }
+
+  /* Organic blob background */
+  .organic-bg {
+    background: linear-gradient(135deg, #fef9ed 0%, #fdf2d5 50%, #fae2aa 100%);
+    position: relative;
+  }
+
+  .organic-bg::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(246, 204, 116, 0.3) 0%, transparent 70%);
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    animation: float 10s ease-in-out infinite;
+    top: -100px;
+    right: -100px;
+  }
+
+  /* Honey drip effect */
+  .honey-drip {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .honey-drip::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #f2ae3c 0%, transparent 100%);
+    animation: drip 3s ease-in-out infinite;
+    opacity: 0.6;
+  }
+
+  @keyframes drip {
+    0%, 100% { transform: translateY(-100%) translateX(-50%); }
+    50% { transform: translateY(0) translateX(-50%); }
+  }
+
+  /* Glass morphism card */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  }
+
+  /* Premium button */
+  .btn-primary {
+    @apply bg-gradient-to-r from-honey-500 to-honey-600 text-white font-semibold py-3 px-8 rounded-full 
+           hover:from-honey-600 hover:to-honey-700 transition-all duration-300 transform hover:scale-105 
+           shadow-lg hover:shadow-xl;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-honey-600 font-semibold py-3 px-8 rounded-full border-2 border-honey-500
+           hover:bg-honey-50 transition-all duration-300 transform hover:scale-105;
+  }
+
+  /* Product card hover effect */
+  .product-card {
+    @apply transition-all duration-500 ease-out;
+  }
+
+  .product-card:hover {
+    @apply transform -translate-y-2 shadow-2xl;
+  }
+
+  .product-card:hover .product-image {
+    @apply scale-110;
+  }
+
+  /* Quantity selector */
+  .quantity-btn {
+    @apply w-10 h-10 flex items-center justify-center rounded-full bg-honey-100 text-honey-700
+           hover:bg-honey-200 transition-colors duration-200 font-semibold;
+  }
+
+  /* Input styling */
+  .input-field {
+    @apply w-full px-4 py-3 border-2 border-earth-200 rounded-lg focus:outline-none focus:border-honey-500
+           transition-colors duration-200 bg-white;
+  }
+
+  /* Loading spinner */
+  .spinner {
+    border: 3px solid rgba(238, 148, 25, 0.1);
+    border-top-color: #ee9419;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Toast notification */
+  .toast {
+    @apply fixed top-4 right-4 bg-white shadow-lg rounded-lg p-4 max-w-sm z-50
+           border-l-4 animate-slide-in;
+  }
+
+  .toast-success {
+    @apply border-green-500;
+  }
+
+  .toast-error {
+    @apply border-red-500;
+  }
+
+  @keyframes slide-in {
+    from {
+      transform: translateX(400px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  /* Badge styling */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .badge-warning {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+
+  .badge-danger {
+    @apply bg-red-100 text-red-800;
+  }
+
+  .badge-info {
+    @apply bg-blue-100 text-blue-800;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
